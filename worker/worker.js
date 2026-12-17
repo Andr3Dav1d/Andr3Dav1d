@@ -1,6 +1,6 @@
 const GIFS_JSON_URL =
   'https://raw.githubusercontent.com/Andr3Dav1d/Andr3Dav1d/main/assets/gifs.json';
-const WINDOW_MS = 10 * 60 * 1000; // 10 minutes
+const WINDOW_MS = 7 * 60 * 1000; // 7 minutes
 
 async function getCurrentAsset() {
   const res = await fetch(GIFS_JSON_URL, {
@@ -44,6 +44,19 @@ export default {
       return redirectResponse(`https://img.shields.io/static/v1?${params.toString()}`);
     }
 
-    return new Response('Use /gif or /badge', { status: 404 });
+    if (url.pathname === '/stats' || url.pathname === '/top-langs') {
+      const params = new URLSearchParams(url.searchParams);
+      params.set('title_color', current.color);
+
+      if (url.pathname === '/stats') {
+        params.set('icon_color', current.color);
+        params.set('ring_color', current.color);
+      }
+
+      const targetPath = url.pathname === '/top-langs' ? '/api/top-langs/' : '/api';
+      return redirectResponse(`https://github-stats-extended.vercel.app${targetPath}?${params.toString()}`);
+    }
+
+    return new Response('Use /gif, /badge, /stats or /top-langs', { status: 404 });
   },
 };
