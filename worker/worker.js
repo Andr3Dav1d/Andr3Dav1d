@@ -26,6 +26,24 @@ function redirectResponse(location) {
   });
 }
 
+async function proxySvg(targetUrl) {
+  const res = await fetch(targetUrl, {
+    cf: { cacheTtl: 300, cacheEverything: true },
+  });
+
+  if (!res.ok) {
+    return new Response(`Upstream error: ${res.status}`, { status: res.status });
+  }
+
+  return new Response(res.body, {
+    status: 200,
+    headers: {
+      'Content-Type': res.headers.get('Content-Type') || 'image/svg+xml',
+      'Cache-Control': 'no-cache, no-store, must-revalidate, max-age=0',
+    },
+  });
+}
+
 export default {
   async fetch(request) {
     const url = new URL(request.url);
@@ -41,7 +59,7 @@ export default {
       if (!params.has('logoColor')) params.set('logoColor', 'white');
       if (!params.has('style')) params.set('style', 'for-the-badge');
 
-      return redirectResponse(`https://img.shields.io/static/v1?${params.toString()}`);
+      return proxySvg(`https://img.shields.io/static/v1?${params.toString()}`);
     }
 
     if (url.pathname === '/stats' || url.pathname === '/top-langs') {
@@ -54,7 +72,7 @@ export default {
       }
 
       const targetPath = url.pathname === '/top-langs' ? '/api/top-langs/' : '/api';
-      return redirectResponse(`https://github-stats-extended.vercel.app${targetPath}?${params.toString()}`);
+      return proxySvg(`https://github-stats-extended.vercel.app${targetPath}?${params.toString()}`);
     }
 
     return new Response('Use /gif, /badge, /stats or /top-langs', { status: 404 });
