@@ -18,5 +18,15 @@
         "name": "subway",
         "url": "https://raw.githubusercontent.com/Andr3Dav1d/Andr3Dav1d/main/assets/subway.gif",
         "color": "395A70"
+      },
+      {
+        "name": "bored-pub",
+        "url": "https://raw.githubusercontent.com/Andr3Dav1d/Andr3Dav1d/main/assets/bored-pub.gif",
+        "color": "7C674B"
+      },
+      {
+        "name": "fallout",
+        "url": "https://raw.githubusercontent.com/Andr3Dav1d/Andr3Dav1d/main/assets/fallout.gif",
+        "color": "404E6E"
       }
     ]
