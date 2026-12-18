@@ -18,18 +18,10 @@
 <!-- BADGES -->
 
 <div data-importer="socials" align="center">
-  <a href="https://linkedin.com/in/andr3dav1d" target="_blank">
-    <img src="https://readme-github.andr3dav1d.dev/badge?message=LinkedIn&logo=linkedin&label=Andr3David&logoColor=white&labelColor=1F1F1F&style=for-the-badge&v=2" height="23" alt="linkedin logo" />
-  </a> 
-  <a href="https://discord.com/users/931933669432651838" target="_blank">
-    <img src="https://readme-github.andr3dav1d.dev/badge?message=Discord&logo=discord&label=&logoColor=white&labelColor=&style=for-the-badge&v=2" height="23" alt="discord logo" />
-  </a>
-  <a href="https://instagram.com/andr3dav1d" target="_blank">
-    <img src="https://readme-github.andr3dav1d.dev/badge?message=Instagram&logo=instagram&label=&logoColor=white&labelColor=&style=for-the-badge&v=2" height="23" alt="instagram logo" />
-  </a>
-  <a href="mailto:adavid.corp@proton.me">
-    <img src="https://readme-github.andr3dav1d.dev/badge?message=Email&logo=proton&label=&logoColor=white&labelColor=&style=for-the-badge&v=2" height="23" alt="email logo" />
-  </a>
+  <a href="https://linkedin.com/in/andr3dav1d" target="_blank"><img src="https://readme-github.andr3dav1d.dev/badge?message=LinkedIn&logo=linkedin&label=Andr3David&logoColor=white&labelColor=1F1F1F&style=for-the-badge&v=2" height="23" alt="linkedin logo" /></a>
+  <a href="https://discord.com/users/931933669432651838" target="_blank"><img src="https://readme-github.andr3dav1d.dev/badge?message=Discord&logo=discord&label=&logoColor=white&labelColor=&style=for-the-badge&v=2" height="23" alt="discord logo" /></a>
+  <a href="https://instagram.com/andr3dav1d" target="_blank"><img src="https://readme-github.andr3dav1d.dev/badge?message=Instagram&logo=instagram&label=&logoColor=white&labelColor=&style=for-the-badge&v=2" height="23" alt="instagram logo" /></a>
+  <a href="mailto:adavid.corp@proton.me"><img src="https://readme-github.andr3dav1d.dev/badge?message=Email&logo=proton&label=&logoColor=white&labelColor=&style=for-the-badge&v=2" height="23" alt="email logo" /></a>
 </div>
 
 ---
