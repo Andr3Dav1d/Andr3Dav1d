@@ -5,7 +5,7 @@
 </p>
 
 <p align="center">
-  <img src="https://readme-github.andr3dav1d.dev/gif" width="420" />
+  <img src="https://readme-github.andr3dav1d.dev/gif?v=2" width="420" />
 </p>
 
 ---

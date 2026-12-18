@@ -16,17 +16,7 @@ async function getCurrentAsset() {
   return gifs[index];
 }
 
-function redirectResponse(location) {
-  return new Response(null, {
-    status: 302,
-    headers: {
-      Location: location,
-      'Cache-Control': 'no-cache, no-store, must-revalidate, max-age=0',
-    },
-  });
-}
-
-async function proxySvg(targetUrl) {
+async function proxyAsset(targetUrl, fallbackContentType) {
   const res = await fetch(targetUrl, {
     cf: { cacheTtl: 300, cacheEverything: true },
   });
@@ -38,7 +28,7 @@ async function proxySvg(targetUrl) {
   return new Response(res.body, {
     status: 200,
     headers: {
-      'Content-Type': res.headers.get('Content-Type') || 'image/svg+xml',
+      'Content-Type': res.headers.get('Content-Type') || fallbackContentType,
       'Cache-Control': 'no-cache, no-store, must-revalidate, max-age=0',
     },
   });
@@ -50,7 +40,7 @@ export default {
     const current = await getCurrentAsset();
 
     if (url.pathname === '/gif') {
-      return redirectResponse(current.url);
+      return proxyAsset(current.url, 'image/gif');
     }
 
     if (url.pathname === '/badge') {
@@ -59,7 +49,7 @@ export default {
       if (!params.has('logoColor')) params.set('logoColor', 'white');
       if (!params.has('style')) params.set('style', 'for-the-badge');
 
-      return proxySvg(`https://img.shields.io/static/v1?${params.toString()}`);
+      return proxyAsset(`https://img.shields.io/static/v1?${params.toString()}`, 'image/svg+xml');
     }
 
     if (url.pathname === '/stats' || url.pathname === '/top-langs') {
@@ -72,7 +62,7 @@ export default {
       }
 
       const targetPath = url.pathname === '/top-langs' ? '/api/top-langs/' : '/api';
-      return proxySvg(`https://github-stats-extended.vercel.app${targetPath}?${params.toString()}`);
+      return proxyAsset(`https://github-stats-extended.vercel.app${targetPath}?${params.toString()}`, 'image/svg+xml');
     }
 
     return new Response('Use /gif, /badge, /stats or /top-langs', { status: 404 });
