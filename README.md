@@ -37,6 +37,6 @@
 ### 📊 Metrics & Github Activity
 
 <p align="center">
-  <img width="320" src="https://readme-github.andr3dav1d.dev/top-langs?username=Andr3Dav1d&layout=compact&hide_border=true&text_color=ffffff&bg_color=0d1117&v=2" />
+  <img width="320" src="https://readme-github.andr3dav1d.dev/top-langs?username=Andr3Dav1d&layout=compact&hide_border=true&text_color=ffffff&bg_color=0d1117&exclude_repo=FileGuard&v=2" />
   <img width="420" src="https://readme-github.andr3dav1d.dev/stats?username=Andr3Dav1d&show_icons=true&theme=github_dark&hide_border=true&text_color=ffffff&v=2" />
 </p>
